@@ -213,7 +213,7 @@
       const htmlbody = document.querySelector("body");
       function getRndInteger(min, max) {
         return Math.floor(Math.random() * (max - min)) + min;
-      } 
+      }
       a = getRndInteger(1, 6)
       //generates a random number between 1-6 and rounds it down to natural number
       if (a == 1) {
@@ -240,7 +240,7 @@
       else {
         htmlbody.style.backgroundColor = "#b298e7";
         htmlbody.style.color = "#b8e3e9";
-        document.documentElement.style.scrollbarColor = "#b298e7";     
+        document.documentElement.style.scrollbarColor = "#b298e7";
       }
       //uses random number to give random color pallete to page
     </script>
@@ -391,7 +391,8 @@
         measureCtx.font = `${exportFontSize}px ${fontFamily}`;
 
         const charWidth = measureCtx.measureText("M").width;
-        const lineHeight = exportFontSize * 0.85;
+        // C code doubles width_shrunk, so each line must be 2x charWidth tall to prevent squishing
+        const lineHeight = charWidth * 2;
 
         // --- STEP 2: FIND MAX WIDTH --- (llm)
         let maxCols = 0;
@@ -415,7 +416,7 @@
 
         // Apply the massive high-res font to the paintbrush (llm)
         ctx.font = `${exportFontSize}px ${fontFamily}`;
-        ctx.textBaseline = "top";
+        ctx.textBaseline = "middle";
 
         // --- STEP 4: THE MAGIC LOOP --- (llm)
         const cell = buffer.getNullCell();
@@ -442,9 +443,9 @@
 
             ctx.fillStyle = colorCss;
 
-            // The math naturally works perfectly because charWidth and lineHeight are already scaled up! (llm)
+            // Center each character vertically inside its 1:2 cell
             const posX = padding + x * charWidth;
-            const posY = padding + y * lineHeight;
+            const posY = padding + y * lineHeight + lineHeight / 2;
 
             ctx.fillText(char, posX, posY);
           }

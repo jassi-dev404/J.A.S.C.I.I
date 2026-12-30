@@ -299,7 +299,8 @@
       measureCtx.font = `${exportFontSize}px ${fontFamily}`;
 
       const charWidth = measureCtx.measureText("M").width;
-      const lineHeight = exportFontSize * 0.85;
+      // C code doubles width_shrunk, so each line must be 2x charWidth tall to prevent squishing
+      const lineHeight = charWidth * 2;
 
       // --- STEP 2: FIND MAX WIDTH --- (llm)
       let maxCols = 0;
@@ -323,7 +324,7 @@
 
       // Apply the massive high-res font to the paintbrush (llm)
       ctx.font = `${exportFontSize}px ${fontFamily}`;
-      ctx.textBaseline = "top";
+      ctx.textBaseline = "middle";
 
       // --- STEP 4: THE MAGIC LOOP --- (llm)
       const cell = buffer.getNullCell();
@@ -350,9 +351,9 @@
 
           ctx.fillStyle = colorCss;
 
-          // The math naturally works perfectly because charWidth and lineHeight are already scaled up! (llm)
+          // Center each character vertically inside its 1:2 cell
           const posX = padding + x * charWidth;
-          const posY = padding + y * lineHeight;
+          const posY = padding + y * lineHeight + lineHeight / 2;
 
           ctx.fillText(char, posX, posY);
         }
