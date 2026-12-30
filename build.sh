@@ -3,8 +3,8 @@ set -e
 
 mkdir -p C_stuff/external frontend/scripts
 
-curl -sL https://raw.githubusercontent.com/nothings/stb/master/stb_image.h -o C_stuff/external/stb_image.h
-curl -sL https://raw.githubusercontent.com/nothings/stb/master/stb_image_resize2.h -o C_stuff/external/stb_image_resize2.h
+curl -fsSL https://raw.githubusercontent.com/nothings/stb/master/stb_image.h -o C_stuff/external/stb_image.h
+curl -fsSL https://raw.githubusercontent.com/nothings/stb/5c205738c191bcb0abc65c4febfa9bd25ff35234/stb_image_resize2.h -o C_stuff/external/stb_image_resize2.h
 
 git submodule update --init --recursive
 
